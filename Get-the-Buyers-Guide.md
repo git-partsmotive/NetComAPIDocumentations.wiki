@@ -17,7 +17,7 @@ GET /Catalog/GetBuyersGuideInfos
     "ShopID": 1,
     "CustomerID": "1--655f72ab09a44",
     "ForeignToken": "",
-    "Token": "ZDM1YTY4YzItYzZkOS00MjA5LTlkMDYtZmYzYWRjMTBlMDFmNW5EQ0QhNGROTg=="
+    "Token": {{TOKEN}}
 }
 ```
 
