@@ -24,7 +24,7 @@ POST http://172.16.3.6/Catalog/GetMergedPartsPricesAndFilters
     "ShopID": 1,
     "ForeignToken": "",
     "AgentID": "",
-    "Token": "ZDM1YTY4YzItYzZkOS00MjA5LTlkMDYtZmYzYWRjMTBlMDFmNW5EQ0QhNGROTg=="
+    "Token": {{TOKEN}}
 }
 ```
 
