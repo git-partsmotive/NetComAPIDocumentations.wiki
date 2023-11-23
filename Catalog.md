@@ -1,54 +1,49 @@
-## Introduction
-The NetCom web API was developed to facilitate exchanges between a Wordpress infrastructure serving as a user interface and the server powered by a .Net application which takes care of business logic. This approach was designed so that if a technology change were to occur at the user interface level, the business logic and relationships with data would not be refactored.
 
-## Points d'accès (Endpoints)
-The API is made public by requesting the web service via the url https://netcomapi.com/. This URL is protected by a firewall to limit access to authorized access. If you wish to use this functionality, you will need to send us a static IP to be able to consult the web API without problem.
-***
-### Get Vehicle Years List
-#### `GET /Catalog/GetYears`
+## Get Vehicle Years List
+### `GET /Catalog/GetYears`
 Made a request to extract all the vehicle years for the activated catalog.
 
-##### Parameter
+#### Parameter
 - <span style="color:#569cd6">String</span> `Token`: Token asign to the User to access a Membership
-##### Usage
+#### Usage
 ``` http
 GET /Catalog/GetYears?Token={YOUR_TOKEN}
 ```
 
-#### `GET /Catalog/GetYearsByMake`
+### `GET /Catalog/GetYearsByMake`
 Made a request to extract all the vehicle years for the activated catalog filter by Vehicle Make.
 
-##### Parameter
+#### Parameter
 - <span style="color:#569cd6">String</span> `Token`: Token asign to the User to access a Membership
 - <span style="color:#569cd6">String</span> `Make`: Vehicle Make
-##### Usage
+#### Usage
 ``` http
 GET /Catalog/GetYearsByMake?Token={TOKEN}&make={MAKE}
 ```
 
-#### `GET /Catalog/GetYearsByModel`
+### `GET /Catalog/GetYearsByModel`
 Made a request to extract all the vehicle years for the activated catalog filter by Vehicle Model.
 
-##### Parameter
+#### Parameter
 - <span style="color:#569cd6">String</span> `Token`: Token asign to the User to access a Membership
 - <span style="color:#569cd6">String</span> `Model`: Vehicle Model
-##### Usage
+#### Usage
 ``` http
 GET /Catalog/GetYearsByModel?Token={TOKEN}&model={MODEL}
 ```
 
-#### `GET /Catalog/GetYearsByMakeAndModel`
+### `GET /Catalog/GetYearsByMakeAndModel`
 Made a request to extract all the vehicle years for the activated catalog filter by Vehicle Model.
 
-##### Parameter
+#### Parameter
 - <span style="color:#569cd6">String</span> `Token`: Token asign to the User to access a Membership
 - <span style="color:#569cd6">String</span> `Make`: Vehicle Make
 - <span style="color:#569cd6">String</span> `Model`: Vehicle Model
-##### Usage
+#### Usage
 ``` http
 GET /Catalog/GetYearsByMakeAndModel?Token={TOKEN}&make={MAKE}&model={MODEL}
 ```
-##### Response
+#### Response
 ``` json
 [
     {
@@ -57,51 +52,51 @@ GET /Catalog/GetYearsByMakeAndModel?Token={TOKEN}&make={MAKE}&model={MODEL}
 ]
 ```
 ***
-### Get Vehicle Makes List
-#### `GET /Catalog/GetMakes`
+## Get Vehicle Makes List
+### `GET /Catalog/GetMakes`
 Made a request to extract all the vehicle manufacturer for the activated catalog.
 
-##### Parameter
+#### Parameter
 - <span style="color:#569cd6">String</span> `Token`: Token asign to the User to access a Membership
-##### Usage
+#### Usage
 ``` http
 GET /Catalog/GetMakes?Token={YOUR_TOKEN}
 ```
 
-#### `GET /Catalog/GetMakesByYear`
+### `GET /Catalog/GetMakesByYear`
 Made a request to extract all the vehicle manufacturer for the activated catalog filter by Vehicle Year.
 
-##### Parameter
+#### Parameter
 - <span style="color:#569cd6">String</span> `Token`: Token asign to the User to access a Membership
 - <span style="color:#569cd6">Integer</span> `Year`: Vehicle Year
-##### Usage
+#### Usage
 ``` http
 GET /Catalog/GetMakesByYear?Token={TOKEN}&year={Year}
 ```
 
-#### `GET /Catalog/GetMakesByModel`
+### `GET /Catalog/GetMakesByModel`
 Made a request to extract all the vehicle manufacturer for the activated catalog filter by Vehicle Model.
 
-##### Parameter
+#### Parameter
 - <span style="color:#569cd6">String</span> `Token`: Token asign to the User to access a Membership
 - <span style="color:#569cd6">String</span> `Model`: Vehicle Model
-##### Usage
+#### Usage
 ``` http
 GET /Catalog/GetMakesByModel?Token={TOKEN}&model={MODEL}
 ```
 
-#### `GET /Catalog/GetMakesByYearAndModel`
+### `GET /Catalog/GetMakesByYearAndModel`
 Made a request to extract all the vehicle years for the activated catalog filter by Vehicle Model.
 
-##### Parameter
+#### Parameter
 - <span style="color:#569cd6">String</span> `Token`: Token asign to the User to access a Membership
 - <span style="color:#569cd6">Integer</span> `Year`: Vehicle Make
 - <span style="color:#569cd6">String</span> `Model`: Vehicle Model
-##### Usage
+#### Usage
 ``` http
 GET /Catalog/GetMakesByYearAndModel?Token={TOKEN}&year={YEAR}&model={MODEL}
 ```
-##### Response
+#### Response
 ``` json
 [
     {
@@ -110,51 +105,51 @@ GET /Catalog/GetMakesByYearAndModel?Token={TOKEN}&year={YEAR}&model={MODEL}
 ]
 ```
 ***
-### Get Vehicle Models List
-#### `GET /Catalog/GetModels`
+## Get Vehicle Models List
+### `GET /Catalog/GetModels`
 Made a request to extract all the vehicle models for the activated catalog.
 
-##### Parameter
+#### Parameter
 - <span style="color:#569cd6">String</span> `Token`: Token asign to the User to access a Membership
-##### Usage
+#### Usage
 ``` http
 GET /Catalog/GetModels?Token={YOUR_TOKEN}
 ```
 
-#### `GET /Catalog/GetModelsByYear`
+### `GET /Catalog/GetModelsByYear`
 Made a request to extract all the vehicle manufacturer for the activated catalog filter by Vehicle Year.
 
-##### Parameter
+#### Parameter
 - <span style="color:#569cd6">String</span> `Token`: Token asign to the User to access a Membership
 - <span style="color:#569cd6">Integer</span> `Year`: Vehicle Year
-##### Usage
+#### Usage
 ``` http
 GET /Catalog/GetModelsByYear?Token={TOKEN}&year={Year}
 ```
 
-#### `GET /Catalog/GetModelsByMake`
+### `GET /Catalog/GetModelsByMake`
 Made a request to extract all the vehicle manufacturer for the activated catalog filter by Vehicle Manufacturer.
 
-##### Parameter
+#### Parameter
 - <span style="color:#569cd6">String</span> `Token`: Token asign to the User to access a Membership
 - <span style="color:#569cd6">String</span> `Make`: Vehicle Manufacturer
-##### Usage
+#### Usage
 ``` http
 GET /Catalog/GetModelsByMake?Token={TOKEN}&model={MODEL}
 ```
 
-#### `GET /Catalog/GetModelsByMakeAndYear`
+### `GET /Catalog/GetModelsByMakeAndYear`
 Made a request to extract all the vehicle years for the activated catalog filter by Vehicle Model.
 
-##### Parameter
+#### Parameter
 - <span style="color:#569cd6">String</span> `Token`: Token asign to the User to access a Membership
 - <span style="color:#569cd6">String</span> `Make`: Vehicle Make
 - <span style="color:#569cd6">Integer</span> `Year`: Vehicle Year
-##### Usage
+#### Usage
 ``` http
 GET /Catalog/GetModelsByMakeAndYear?Token={TOKEN}&make={MAKE}&model={MODEL}
 ```
-##### Response
+#### Response
 ``` json
 [
     {
@@ -163,25 +158,25 @@ GET /Catalog/GetModelsByMakeAndYear?Token={TOKEN}&make={MAKE}&model={MODEL}
 ]
 ```
 ***
-### Get Vehicle Sub-Applications Filters
-#### `GET /Catalog/GetSubApplicationFiltersByModelMakeYear`
+## Get Vehicle Sub-Applications Filters
+### `GET /Catalog/GetSubApplicationFiltersByModelMakeYear`
 Made a request to guet a list of sub application vehicle properties.
 
 Unlike the year/make/model method, this method returns all submodel filters previously saved in the membership configuration depending on the order and its activation state. This also involves manual processing for filtering the aftermath. 
 
 In the response example below made on a 2010 Honda Civic, the response return contains 3 distinct option fields: `SubModel`, `EngineConfig` and `SpringType`. If in the `SubModel` selector, a user chooses an option with the property `vehicleIDs`: `1` and `7`, it will be necessary to remove the option which does not includes the corresponding value in `EngineConfig` and `SpringType` to ensure ideal comfort and avoid impossible combinations.
 
-##### Parameter
+#### Parameter
 - <span style="color:#569cd6">String</span> `Token`: Token asign to the User to access a Membership
 - <span style="color:#569cd6">Integer</span> `YearID`: Vehicle Year
 - <span style="color:#569cd6">String</span> `Make`: Vehicle Manufacturer
 - <span style="color:#569cd6">String</span> `Model`: Vehicle Model
-##### Usage
+#### Usage
 ``` http
 GET /Catalog/GetSubApplicationFiltersByModelMakeYear?Model={MODEL}&Make={MAKE}&YearID={YEARID}&Token={TOKEN}
 ```
 
-##### Response
+#### Response
 ``` json
 {
     "subApplication": [
@@ -548,8 +543,8 @@ GET /Catalog/GetSubApplicationFiltersByModelMakeYear?Model={MODEL}&Make={MAKE}&Y
 }
 ```
 ***
-### Retrieve the category tree
-#### `GET /Catalog/GetCategoriesSubCategoriesPartTypesManufacturerByApplication`
+## Retrieve the category tree
+### `GET /Catalog/GetCategoriesSubCategoriesPartTypesManufacturerByApplication`
 Retrieves a complete list of all possible combinations of category, subcategory, part type and manufacturer based on the AIA and PCDB structure based on a given vehicle.
 
 It is the responsibility of the integrator to reconstruct the tree as desired.
@@ -558,17 +553,17 @@ Category > Subcategory > PartType > Manufacturer
 
 Manufacturer > PartType
 
-##### Parameter
+#### Parameter
 - <span style="color:#569cd6">String</span> `Token`: Token asign to the User to access a Membership
 - <span style="color:#569cd6">Integer</span> `Year`: Vehicle Year
 - <span style="color:#569cd6">String</span> `Make`: Vehicle Manufacturer
 - <span style="color:#569cd6">String</span> `Model`: Vehicle Model
-##### Usage
+#### Usage
 ``` http
 GET /Catalog/GetCategoriesSubCategoriesPartTypesManufacturerByApplication?Token={TOKEN}&make={MAKE}&model={MODEL}&year={YEAR}
 ```
 
-##### Response
+#### Response
 ``` json
 [
     ...
@@ -583,21 +578,21 @@ GET /Catalog/GetCategoriesSubCategoriesPartTypesManufacturerByApplication?Token=
 ]
 ```
 
-#### `GET /Catalog/GetAllStep2`
+### `GET /Catalog/GetAllStep2`
 The query is similar to the precedant query, but giving more flexibility.
 
-##### Parameter
+#### Parameter
 - <span style="color:#569cd6">String</span> `Token`: Token asign to the User to access a Membership
 - <span style="color:#569cd6">Integer</span> `Year`: Vehicle Year
 - <span style="color:#569cd6">String</span> `Make`: Vehicle Manufacturer
 - <span style="color:#569cd6">String</span> `Model`: Vehicle Model
 - <span style="color:#4ec9ae">Enum</span> [`True` or `False`] `ShowNA`: Display or not the Non-Applicative Part Types.
-##### Usage
+#### Usage
 ``` http
 GET /Catalog/GetAllStep2?Make={MAKE}&Model={MODEL}&Year={YEAR}&ShowNA={SHOWNA}&Token={TOKEN}
 ```
 
-##### Response
+#### Response
 ``` json
 [
     ...
@@ -613,13 +608,13 @@ GET /Catalog/GetAllStep2?Make={MAKE}&Model={MODEL}&Year={YEAR}&ShowNA={SHOWNA}&T
 ]
 ```
 ***
-### Search for parts
-#### `POST /Catalog/GetMergedPartsPricesAndFilters`
+## Search for parts
+### `POST /Catalog/GetMergedPartsPricesAndFilters`
 Extract a list of all the Parts and filters matching your search parameters. 
 
 Parts and filters are linked by the "subApplicationID" property. It is up to the integrator to be able to write the necessary code to be able to dynamically filter the parts according to this property.
 
-##### Parameter
+#### Parameter
 - <span style="color:#569cd6">String</span> `Token`: Token asign to the User to access a Membership
 - <span style="color:#569cd6">String</span> `Year`: Vehicle Year
 - <span style="color:#569cd6">String</span> `Make`: Vehicle Manufacturer
@@ -633,7 +628,7 @@ Parts and filters are linked by the "subApplicationID" property. It is up to the
 - <span style="color:#569cd6">String</span> `ForeignToken`: Bypass integration connection token (Used when requesting price from specifics integration)
 - <span style="color:#569cd6">String</span> `AgentID`: B2B Agent ID (Used when requesting price from specifics integration)
 - <span style="color:#569cd6">String</span> `CustomerID`: Unique user id identifier (Used when requesting price from integration)
-##### Usage
+#### Usage
 ``` http
 POST http://172.16.3.6/Catalog/GetMergedPartsPricesAndFilters
 	Accept: application/json
@@ -659,12 +654,12 @@ POST http://172.16.3.6/Catalog/GetMergedPartsPricesAndFilters
 }
 ```
 
-#### `POST /Catalog/GetMergedPartsPricesAndFiltersForSubApplication`
+### `POST /Catalog/GetMergedPartsPricesAndFiltersForSubApplication`
 Similar to the previous method and include the sub-application filter. You can get the information to fill the filter with the [Sub Application Filter](#get-vehicle-sub-applications-filters) method.
 
 Please, note that every values of the filters is not required. 
 
-##### Parameter
+#### Parameter
 - <span style="color:#569cd6">String</span> `Token`: Token asign to the User to access a Membership
 - <span style="color:#569cd6">String</span> `Year`: Vehicle Year
 - <span style="color:#569cd6">String</span> `Make`: Vehicle Manufacturer
@@ -728,7 +723,7 @@ Please, note that every values of the filters is not required.
 - <span style="color:#569cd6">String</span> `ForeignToken`: Bypass integration connection token (Used when requesting price from specifics integration)
 - <span style="color:#569cd6">String</span> `AgentID`: B2B Agent ID (Used when requesting price from specifics integration)
 - <span style="color:#569cd6">String</span> `CustomerID`: Unique user id identifier (Used when requesting price from integration)
-##### Usage
+#### Usage
 ``` http
 POST http://172.16.3.6/Catalog/GetMergedPartsPricesAndFiltersForSubApplication
 	Accept: application/json
@@ -771,7 +766,7 @@ POST http://172.16.3.6/Catalog/GetMergedPartsPricesAndFiltersForSubApplication
 }
 ```
 
-##### Response
+#### Response
 ``` json
 {
     "partsAndPrices": [
