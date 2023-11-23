@@ -3,3 +3,13 @@ The NetCom web API was developed to facilitate exchanges between a Wordpress inf
 
 ## Points d'accès (Endpoints)
 The API is made public by requesting the web service via the url https://netcomapi.com/. This URL is protected by a firewall to limit access to authorized access. If you wish to use this functionality, you will need to send us a static IP to be able to consult the web API without problem.
+
+## How to use it
+The parts serching process is made in cascade. In that way, you can't search for a parts if you don't know the partnumber or the vehicle and the category that the part correspond to.
+
+For an applicative search, Wu rocommande the fallowing steps:
+1. Get Years
+2. Get Makes By Year
+3. Get Models By Make and Year
+4. Get the Category
+5. Search for parts
