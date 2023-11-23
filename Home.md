@@ -7,7 +7,7 @@ The API is made public by requesting the web service via the url https://netcoma
 ## How to use it
 The parts serching process is made in cascade. In that way, you can't search for a parts if you don't know the partnumber or the vehicle and the category that the part correspond to.
 
-For an applicative search, Wu rocommande the fallowing steps:
+For an applicative search, we rocommande the fallowing steps:
 1. [Get Years](https://github.com/git-partsmotive/NetComAPIDocumentations/wiki/Get-Vehicle-Years-List#get-cataloggetyears)
 2. [Get Makes By Year](https://github.com/git-partsmotive/NetComAPIDocumentations/wiki/Get-Vehicle-Makes-List#get-cataloggetmakesbyyear)
 3. [Get Models By Make and Year](https://github.com/git-partsmotive/NetComAPIDocumentations/wiki/Get-Vehicle-Models-List#get-cataloggetmodelsbymakeandyear)
