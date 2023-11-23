@@ -93,7 +93,7 @@ POST http://172.16.3.6/Catalog/GetMergedPartsPricesAndFilters
 ```
 
 ## `POST /Catalog/GetMergedPartsPricesAndFiltersForSubApplication`
-Similar to the previous method and include the sub-application filter. You can get the information to fill the filter with the [Sub Application Filter](#get-vehicle-sub-applications-filters) method.
+Similar to the previous method and include the sub-application filter. You can get the information to fill the filter with the [Sub Application Filter](https://github.com/git-partsmotive/NetComAPIDocumentations/wiki/Get-Vehicle-Sub%E2%80%90Applications-Filters#get-cataloggetsubapplicationfiltersbymodelmakeyear) method.
 
 Please, note that every values of the filters is not required. 
 
