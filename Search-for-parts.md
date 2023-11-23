@@ -1,3 +1,52 @@
+## `POST /Catalog/GetPartsByPartNumber`
+Extract a list of all the Parts and filters by Part Number. This method doesn't support applicative data.
+
+All filter or part informations relative to vehicule attributs will not be return.
+### Parameter
+- <span style="color:#569cd6">String</span> `Token`
+- <span style="color:#569cd6">String</span> `LineCode`: Code asign for a Part Manufacturer and a Parttype (optional)
+- <span style="color:#569cd6">String</span> `PartNumber`
+- <span style="color:#569cd6">Integer</span> `ShopID`: Bypass ShopID connection token (Used when requesting price from specifics integration)
+- <span style="color:#569cd6">String</span> `ForeignToken`: Bypass integration connection token (Used when requesting price from specifics integration)
+- <span style="color:#569cd6">String</span> `AgentID`: B2B Agent ID (Used when requesting price from specifics integration)
+- <span style="color:#569cd6">String</span> `CustomerID`: Unique user id identifier (Used when requesting price from integration)
+### Usage
+``` http
+{
+    "LineCode": "",
+    "PartNumber": "wl10010",
+    "ShopID": 1,
+    "CustomerID": "1--655f72ab09a44",
+    "ForeignToken": "",
+    "Token": "ZDM1YTY4YzItYzZkOS00MjA5LTlkMDYtZmYzYWRjMTBlMDFmNW5EQ0QhNGROTg=="
+}
+```
+
+## `POST /Catalog/GetPartsByPartNumberContains`
+Extract a list of all the Parts and filters by Part Number. This method doesn't support applicative data.
+
+All filter or part informations relative to vehicule attributs will not be return.
+
+We do not recommend this method for searches less than 5 characters long.
+### Parameter
+- <span style="color:#569cd6">String</span> `Token`
+- <span style="color:#569cd6">String</span> `LineCode`: Code asign for a Part Manufacturer and a Parttype (optional)
+- <span style="color:#569cd6">String</span> `PartNumber`
+- <span style="color:#569cd6">Integer</span> `ShopID`: Bypass ShopID connection token (Used when requesting price from specifics integration)
+- <span style="color:#569cd6">String</span> `ForeignToken`: Bypass integration connection token (Used when requesting price from specifics integration)
+- <span style="color:#569cd6">String</span> `AgentID`: B2B Agent ID (Used when requesting price from specifics integration)
+- <span style="color:#569cd6">String</span> `CustomerID`: Unique user id identifier (Used when requesting price from integration)
+### Usage
+``` http
+{
+    "LineCode": "",
+    "PartNumber": "wl10010",
+    "ShopID": 1,
+    "CustomerID": "1--655f72ab09a44",
+    "ForeignToken": "",
+    "Token": "ZDM1YTY4YzItYzZkOS00MjA5LTlkMDYtZmYzYWRjMTBlMDFmNW5EQ0QhNGROTg=="
+}
+```
 ## `POST /Catalog/GetMergedPartsPricesAndFilters`
 Extract a list of all the Parts and filters matching your search parameters. 
 
