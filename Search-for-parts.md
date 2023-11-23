@@ -12,13 +12,16 @@ All filter or part informations relative to vehicule attributs will not be retur
 - <span style="color:#569cd6">String</span> `CustomerID`: Unique user id identifier (Used when requesting price from integration)
 ### Usage
 ``` http
+POST /Catalog/GetPartsByPartNumber
+	Accept: application/json
+	Content-Type: application/json
 {
     "LineCode": "",
     "PartNumber": "wl10010",
     "ShopID": 1,
     "CustomerID": "1--655f72ab09a44",
     "ForeignToken": "",
-    "Token": "ZDM1YTY4YzItYzZkOS00MjA5LTlkMDYtZmYzYWRjMTBlMDFmNW5EQ0QhNGROTg=="
+    "Token": {{TOKEN}}
 }
 ```
 
@@ -38,13 +41,16 @@ We do not recommend this method for searches less than 5 characters long.
 - <span style="color:#569cd6">String</span> `CustomerID`: Unique user id identifier (Used when requesting price from integration)
 ### Usage
 ``` http
+POST /Catalog/GetPartsByPartNumberContains
+	Accept: application/json
+	Content-Type: application/json
 {
     "LineCode": "",
     "PartNumber": "wl10010",
     "ShopID": 1,
     "CustomerID": "1--655f72ab09a44",
     "ForeignToken": "",
-    "Token": "ZDM1YTY4YzItYzZkOS00MjA5LTlkMDYtZmYzYWRjMTBlMDFmNW5EQ0QhNGROTg=="
+    "Token": {{TOKEN}}
 }
 ```
 ## `POST /Catalog/GetMergedPartsPricesAndFilters`
