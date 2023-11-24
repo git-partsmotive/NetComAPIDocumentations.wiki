@@ -12,4 +12,4 @@ That's what we call an "applicative search" and for this we recommend soliciting
 2. [Get Makes By Year](https://github.com/git-partsmotive/NetComAPIDocumentations/wiki/Vehicle-Lookup-%E2%94%80-Get-Makes#get-cataloggetmakesbyyear)
 3. [Get Models By Make and Year](https://github.com/git-partsmotive/NetComAPIDocumentations/wiki/Vehicle-Lookup-%E2%94%80-Get-Models#get-cataloggetmodelsbymakeandyear)
 4. [Get Product Selection](https://github.com/git-partsmotive/NetComAPIDocumentations/wiki/Get-Product-Selection)
-5. [Search for parts](https://github.com/git-partsmotive/NetComAPIDocumentations/wiki/Search-for-parts#post-cataloggetmergedpartspricesandfilters)
+5. [Get Search Result](https://github.com/git-partsmotive/NetComAPIDocumentations/wiki/Get-Search-Result#post-cataloggetmergedpartspricesandfilters)
