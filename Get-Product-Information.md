@@ -1,6 +1,6 @@
 
 ## `POST /Catalog/GetPartInfos`
-Extract the parts informations from the Aces and PIES Database. This call is normaly use to create a product file page.
+Retrieve the part informations from the ACES, PIES and PADB databases. This method is normally used to build a product page.
 
 ### Parameter
 - <span style="color:#569cd6">String</span> `Token`
