@@ -1,7 +1,7 @@
 ## `GET /Catalog/GetBuyersGuideInfos`
-Returns a list of all vehicles on which the part can be installed. 
+Retrieve the entire vehicle coverage on which the part fits.
 
-This method can be slow depending on the number of possible applications.
+Please note that you may be experiencing latency with this method as the information being returned can be significant.
 
 ### Parameter
 - <span style="color:#569cd6">String</span> `Token`
