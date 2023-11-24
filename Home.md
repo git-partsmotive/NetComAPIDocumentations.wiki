@@ -1,5 +1,5 @@
 ## Introduction
-The NetCom Web API was developed to allow exchange between the NetCom UI/UX's ─ Frontend (based on the Wordpress infrastructure) and the NetCom Server ─ Backend (powered by a .Net application); which both are taking care of handling/managing the NetCom business logic. This approach was designed so that if technology changes were to occur at the user interface level, the business logic and relationships with the data would not be impacted.
+The NetCom Web API was developed to allow exchange between the NetCom UI/UX's ─ Frontend (based on the Wordpress infrastructure) and the NetCom Server ─ Backend (powered by a .Net application); in which both are involved in handling/managing the NetCom business logic. This approach was designed so that if technology changes were to occur at the user interface level, the business logic and relationships with the data would not be impacted.
 
 **## Endpoints**
 The API is made public through the following URL: https://netcomapi.com/. This URL is protected by a firewall to limit its access to authorized users only. If you wish to communicate with the NetCom API, you will first need to provide a static IP address for NetCom to grant you access.
