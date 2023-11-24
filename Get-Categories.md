@@ -1,17 +1,17 @@
 ## `GET /Catalog/GetCategoriesSubCategoriesPartTypesManufacturerByApplication`
-Retrieves a complete list of all possible combinations of category, subcategory, part type and manufacturer based on the AIA and PCDB structure based on a given vehicle.
+Retrieves a complete list of all possible combinations of categories, subcategories, part types and manufacturers, based on the ACES─PCDB structure for a given vehicle or part number.
 
-It is the responsibility of the integrator to reconstruct the tree as desired.
+Please note that you, as the integrator, will have to build the treeview as desired. 
 
 Category > Subcategory > PartType > Manufacturer
 
 Manufacturer > PartType
 
 ### Parameter
-- <span style="color:#569cd6">String</span> `Token`: Token asign to the User to access a Membership
-- <span style="color:#569cd6">Integer</span> `Year`: Vehicle Year
-- <span style="color:#569cd6">String</span> `Make`: Vehicle Manufacturer
-- <span style="color:#569cd6">String</span> `Model`: Vehicle Model
+- <span style="color:#569cd6">String</span> `Token`: Token assigned to the User to access a Membership
+- <span style="color:#569cd6">Integer</span> `Year`: The year of the vehicle
+- <span style="color:#569cd6">String</span> `Make`: The make of the vehicle
+- <span style="color:#569cd6">String</span> `Model`: The model of the vehicle
 ### Usage
 ``` http
 GET /Catalog/GetCategoriesSubCategoriesPartTypesManufacturerByApplication?Token={TOKEN}&make={MAKE}&model={MODEL}&year={YEAR}
@@ -33,13 +33,13 @@ GET /Catalog/GetCategoriesSubCategoriesPartTypesManufacturerByApplication?Token=
 ```
 
 ## `GET /Catalog/GetAllStep2`
-The query is similar to the precedant query, but giving more flexibility.
+This query is similar to the previous query, but give the integrator more flexibility.
 
 ### Parameter
-- <span style="color:#569cd6">String</span> `Token`: Token asign to the User to access a Membership
-- <span style="color:#569cd6">Integer</span> `Year`: Vehicle Year
-- <span style="color:#569cd6">String</span> `Make`: Vehicle Manufacturer
-- <span style="color:#569cd6">String</span> `Model`: Vehicle Model
+- <span style="color:#569cd6">String</span> `Token`: Token assigned to the User to access a Membership
+- <span style="color:#569cd6">Integer</span> `Year`: The year of the vehicle
+- <span style="color:#569cd6">String</span> `Make`: The make of the vehicle
+- <span style="color:#569cd6">String</span> `Model`: The model of the vehicle
 - <span style="color:#4ec9ae">Enum</span> [`True` or `False`] `ShowNA`: Display or not the Non-Applicative Part Types.
 ### Usage
 ``` http
