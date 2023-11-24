@@ -1,15 +1,15 @@
 ## `POST /Catalog/GetPartsByPartNumber`
-Extract a list of all the Parts and filters by Part Number. This method doesn't support applicative data.
+Retrieve the list of available parts and filtration for a given part number. 
 
-All filter or part informations relative to vehicule attributs will not be return.
+Please note that the data you'll be getting from this method will have no relation with the vehicle coverage.  
 ### Parameter
 - <span style="color:#569cd6">String</span> `Token`
-- <span style="color:#569cd6">String</span> `LineCode`: Code asign for a Part Manufacturer and a Parttype (optional)
+- <span style="color:#569cd6">String</span> `LineCode`: Code asigned for a Part Manufacturer and a Part type (optional)
 - <span style="color:#569cd6">String</span> `PartNumber`
-- <span style="color:#569cd6">Integer</span> `ShopID`: Bypass ShopID connection token (Used when requesting price from specifics integration)
-- <span style="color:#569cd6">String</span> `ForeignToken`: Bypass integration connection token (Used when requesting price from specifics integration)
-- <span style="color:#569cd6">String</span> `AgentID`: B2B Agent ID (Used when requesting price from specifics integration)
-- <span style="color:#569cd6">String</span> `CustomerID`: Unique user id identifier (Used when requesting price from integration)
+- <span style="color:#569cd6">Integer</span> `ShopID`: Bypass ShopID connection token (used when requesting pricing and stock from specific integrations)
+- <span style="color:#569cd6">String</span> `ForeignToken`: Bypass integration connection token (used when requesting pricing and stock from specific integrations)
+- <span style="color:#569cd6">String</span> `AgentID`: B2B Agent ID (used when requesting pricing and stock from specific integrations)
+- <span style="color:#569cd6">String</span> `CustomerID`: Unique user id identifier (used when requesting pricing and stock from specific integrations)
 ### Usage
 ``` http
 POST /Catalog/GetPartsByPartNumber
@@ -26,19 +26,18 @@ POST /Catalog/GetPartsByPartNumber
 ```
 
 ## `POST /Catalog/GetPartsByPartNumberContains`
-Extract a list of all the Parts and filters by Part Number. This method doesn't support applicative data.
+Retrieve the list of available parts and filtration for a given part number sequence. 
 
-All filter or part informations relative to vehicule attributs will not be return.
+Please note that the data you'll be getting from this method will have no relation with the vehicle coverage. This method should only be used when providing at least 5 characters as the parameter.
 
-We do not recommend this method for searches less than 5 characters long.
 ### Parameter
 - <span style="color:#569cd6">String</span> `Token`
 - <span style="color:#569cd6">String</span> `LineCode`: Code asign for a Part Manufacturer and a Parttype (optional)
 - <span style="color:#569cd6">String</span> `PartNumber`
-- <span style="color:#569cd6">Integer</span> `ShopID`: Bypass ShopID connection token (Used when requesting price from specifics integration)
-- <span style="color:#569cd6">String</span> `ForeignToken`: Bypass integration connection token (Used when requesting price from specifics integration)
-- <span style="color:#569cd6">String</span> `AgentID`: B2B Agent ID (Used when requesting price from specifics integration)
-- <span style="color:#569cd6">String</span> `CustomerID`: Unique user id identifier (Used when requesting price from integration)
+- <span style="color:#569cd6">Integer</span> `ShopID`: Bypass ShopID connection token (used when requesting pricing and stock from specific integrations)
+- <span style="color:#569cd6">String</span> `ForeignToken`: Bypass integration connection token (used when requesting pricing and stock from specific integrations)
+- <span style="color:#569cd6">String</span> `AgentID`: B2B Agent ID (used when requesting pricing and stock from specific integrations)
+- <span style="color:#569cd6">String</span> `CustomerID`: Unique user id identifier (used when requesting pricing and stock from specific integrations)
 ### Usage
 ``` http
 POST /Catalog/GetPartsByPartNumberContains
@@ -54,24 +53,24 @@ POST /Catalog/GetPartsByPartNumberContains
 }
 ```
 ## `POST /Catalog/GetMergedPartsPricesAndFilters`
-Extract a list of all the Parts and filters matching your search parameters. 
+Retrieve the list of available parts and filtration for a given product selection. 
 
-Parts and filters are linked by the "subApplicationID" property. It is up to the integrator to be able to write the necessary code to be able to dynamically filter the parts according to this property.
+Please note that the parts and the filtration are linked together using the "subApplicationID" property. It is up to you, the integrator, to build the dynamic relations between the available filters in order to narrow the search result as desired.
 
 ### Parameter
-- <span style="color:#569cd6">String</span> `Token`: Token asign to the User to access a Membership
-- <span style="color:#569cd6">String</span> `Year`: Vehicle Year
-- <span style="color:#569cd6">String</span> `Make`: Vehicle Manufacturer
-- <span style="color:#569cd6">String</span> `Model`: Vehicle Model
+- <span style="color:#569cd6">String</span> `Token`: Token assigned to the User to access a Membership
+- <span style="color:#569cd6">String</span> `Year`: The year of the vehicle
+- <span style="color:#569cd6">String</span> `Make`: The make of the vehicle
+- <span style="color:#569cd6">String</span> `Model`: The model of the vehicle
 - <span style="color:#4ec9ae">List</span> of `Selection`: 
     - <span style="color:#569cd6">String</span> `Manufacturer`: Part Manufacturer
     - <span style="color:#569cd6">String</span> `PartTerminology`: Part Type
     - <span style="color:#569cd6">String</span> `SubCategory`: Subcategory
     - <span style="color:#569cd6">String</span> `Category`: Category
-- <span style="color:#569cd6">Integer</span> `ShopID`: Bypass ShopID connection token (Used when requesting price from specifics integration)
-- <span style="color:#569cd6">String</span> `ForeignToken`: Bypass integration connection token (Used when requesting price from specifics integration)
-- <span style="color:#569cd6">String</span> `AgentID`: B2B Agent ID (Used when requesting price from specifics integration)
-- <span style="color:#569cd6">String</span> `CustomerID`: Unique user id identifier (Used when requesting price from integration)
+- <span style="color:#569cd6">Integer</span> `ShopID`: Bypass ShopID connection token (used when requesting pricing and stock from specific integrations)
+- <span style="color:#569cd6">String</span> `ForeignToken`: Bypass integration connection token (used when requesting pricing and stock from specific integrations)
+- <span style="color:#569cd6">String</span> `AgentID`: B2B Agent ID (used when requesting pricing and stock from specific integrations)
+- <span style="color:#569cd6">String</span> `CustomerID`: Unique user id identifier (used when requesting pricing and stock from specific integrations)
 ### Usage
 ``` http
 POST http://172.16.3.6/Catalog/GetMergedPartsPricesAndFilters
@@ -99,15 +98,15 @@ POST http://172.16.3.6/Catalog/GetMergedPartsPricesAndFilters
 ```
 
 ## `POST /Catalog/GetMergedPartsPricesAndFiltersForSubApplication`
-Similar to the previous method and include the sub-application filter. You can get the information to fill the filter with the [Sub Application Filter](https://github.com/git-partsmotive/NetComAPIDocumentations/wiki/Get-Vehicle-Sub%E2%80%90Applications-Filters#get-cataloggetsubapplicationfiltersbymodelmakeyear) method.
+Quite similar to the previous method above, this method also handles the sub-application filtration. In order to retrieve the list of values for the [Sub Application Filters], please refer to the following methods: (https://github.com/git-partsmotive/NetComAPIDocumentations/wiki/Get-Vehicle-Sub%E2%80%90Applications-Filters#get-cataloggetsubapplicationfiltersbymodelmakeyear).
 
-Please, note that every values of the filters is not required. 
+Please note that it is not required to provide a value for each and every filters listed below. Simply use the desired ones and the API act accordingly. 
 
 ### Parameter
-- <span style="color:#569cd6">String</span> `Token`: Token asign to the User to access a Membership
-- <span style="color:#569cd6">String</span> `Year`: Vehicle Year
-- <span style="color:#569cd6">String</span> `Make`: Vehicle Manufacturer
-- <span style="color:#569cd6">String</span> `Model`: Vehicle Model
+- <span style="color:#569cd6">String</span> `Token`: Token assigned to the User to access a Membership
+- <span style="color:#569cd6">String</span> `Year`: The year of the vehicle
+- <span style="color:#569cd6">String</span> `Make`: The make of the vehicle
+- <span style="color:#569cd6">String</span> `Model`: The model of the vehicle
 - <span style="color:#4ec9ae">List</span> of `Selection`: 
     - <span style="color:#569cd6">String</span> `Manufacturer`: Part Manufacturer
     - <span style="color:#569cd6">String</span> `PartTerminology`: Part Type
@@ -163,10 +162,10 @@ Please, note that every values of the filters is not required.
     - <span style="color:#569cd6">String</span> TransmissionNumSpeeds
     - <span style="color:#569cd6">String</span> TransmissionControlTypeName
     - <span style="color:#569cd6">String</span> TransmissionTypeName
-- <span style="color:#569cd6">Integer</span> `ShopID`: Bypass ShopID connection token (Used when requesting price from specifics integration)
-- <span style="color:#569cd6">String</span> `ForeignToken`: Bypass integration connection token (Used when requesting price from specifics integration)
-- <span style="color:#569cd6">String</span> `AgentID`: B2B Agent ID (Used when requesting price from specifics integration)
-- <span style="color:#569cd6">String</span> `CustomerID`: Unique user id identifier (Used when requesting price from integration)
+- <span style="color:#569cd6">Integer</span> `ShopID`: Bypass ShopID connection token (used when requesting pricing and stock from specific integrations)
+- <span style="color:#569cd6">String</span> `ForeignToken`: Bypass integration connection token (used when requesting pricing and stock from specific integrations)
+- <span style="color:#569cd6">String</span> `AgentID`: B2B Agent ID (used when requesting pricing and stock from specific integrations)
+- <span style="color:#569cd6">String</span> `CustomerID`: Unique user id identifier (used when requesting pricing and stock from specific integrations)
 ### Usage
 ``` http
 POST http://172.16.3.6/Catalog/GetMergedPartsPricesAndFiltersForSubApplication
