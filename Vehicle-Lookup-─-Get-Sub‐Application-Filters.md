@@ -1,15 +1,15 @@
 ## `GET /Catalog/GetSubApplicationFiltersByModelMakeYear`
-Made a request to guet a list of sub application vehicle properties.
+Retrieve a list of available vehicle configurations for a given combination of year, make and model (a vehicle).
 
-Unlike the year/make/model method, this method returns all submodel filters previously saved in the membership configuration depending on the order and its activation state. This also involves manual processing for filtering the aftermath. 
+Unlike the regular methods used to select a vehicle (Get Years, Get Makes and Get Models), this method returns all distinct configurations according to the way it has been set-up for the membership. It is up the the membership to decide which set of vehicle configurations is relevant and must be involved in the vehicle identification process.   
 
-In the response example below made on a 2010 Honda Civic, the response return contains 3 distinct option fields: `SubModel`, `EngineConfig` and `SpringType`. If in the `SubModel` selector, a user chooses an option with the property `vehicleIDs`: `1` and `7`, it will be necessary to remove the option which does not includes the corresponding value in `EngineConfig` and `SpringType` to ensure ideal comfort and avoid impossible combinations.
+In the response below there are three vehicle configurations available for a given 2010 Honda Civic: the `SubModel`, the `EngineConfig` and the `SpringType`. In order to build the relations between all three and allow filtration in Step 1, the integrator must use the VehicleIDs as the link between the available vehicle configurations. Per example, only the `SpringType` with the value [U/K] will match the `SubModel` with the value [EX-L], because of the given VehicleIDS value [16].   
 
 ### Parameter
-- <span style="color:#569cd6">String</span> `Token`: Token asign to the User to access a Membership
-- <span style="color:#569cd6">Integer</span> `YearID`: Vehicle Year
-- <span style="color:#569cd6">String</span> `Make`: Vehicle Manufacturer
-- <span style="color:#569cd6">String</span> `Model`: Vehicle Model
+- <span style="color:#569cd6">String</span> `Token`: Token assigned to the User to access a Membership
+- <span style="color:#569cd6">Integer</span> `YearID`: The year of the vehicle
+- <span style="color:#569cd6">String</span> `Make`: The make of the vehicle
+- <span style="color:#569cd6">String</span> `Model`: The model of the vehicle
 ### Usage
 ``` http
 GET /Catalog/GetSubApplicationFiltersByModelMakeYear?Model={MODEL}&Make={MAKE}&YearID={YEARID}&Token={TOKEN}
