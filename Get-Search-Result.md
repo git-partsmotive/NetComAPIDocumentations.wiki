@@ -88,6 +88,7 @@ POST http://172.16.3.6/Catalog/GetMergedPartsPricesAndFilters
             "Category": "Brake",
             "isNA": ""
         }
+    ...
     ],
     "ShopID": 1,
     "CustomerID": "1--655f72ab09a44",
@@ -183,24 +184,22 @@ POST http://172.16.3.6/Catalog/GetMergedPartsPricesAndFiltersForSubApplication
             "Category": "Brake",
             "isNA": ""
         }
+        ...
     ],
-    "SubModel": [
-        {
-            "SubModelName" : "XL"
-        }
-    ],
-    "BodyConfig": [
-        {
-            "BodyNumDoors": "4",
-            "BodyTypeName" : "Crew Cab Pickup"
-        }
-    ],
+    "SubModel": [],
+    "BodyConfig": [],
     "BrakeConfig": [],
     "DriveType":[],
     "EngineConfig":[],
     "SpringType": [],
     "SteeringConfig": [],
-    "TransmissionBaseConfig": [],
+    "TransmissionBaseConfig": [
+        {
+            "transmissionTypeName": "Transaxle",
+            "transmissionControlTypeName": "Automatic",
+            "transmissionNumSpeeds": "6"
+        }
+    ],
     "ShopID": 1,
     "CustomerID": "1--655f72ab09a44",
     "ForeignToken": "",
