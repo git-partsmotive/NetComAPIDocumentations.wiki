@@ -3,7 +3,7 @@ Retrieves a complete list of all possible combinations of categories, subcategor
 
 Please note that you, as the integrator, will have to build the treeview as desired. 
 
-Category > Subcategory > PartType > Manufacturer
+Category > Subcategory > PartType > Manufacturer >
 
 Manufacturer > PartType
 
@@ -93,3 +93,35 @@ GET /Catalog/GetCategoriesSubCategoriesByApplication?Token={TOKEN}&make={MAKE}&m
     ...
 ]
 ```
+
+## `GET /Catalog/GetPartTypeManufacturerByApplicationCategorySubCategory`
+Retrieves a complete list of all available combinations of part types and manufacturers, based on the ACES─PCDB structure for a given combination of categories and subcategories.
+
+Please note that you, as the integrator, will have to build the treeview as desired. 
+
+PartType > Manufacturer >
+
+### Parameter
+- <span style="color:#569cd6">String</span> `Token`: Token assigned to the User to access a Membership
+- <span style="color:#569cd6">Integer</span> `Year`: The year of the vehicle
+- <span style="color:#569cd6">String</span> `Make`: The make of the vehicle
+- <span style="color:#569cd6">String</span> `Model`: The model of the vehicle
+### Usage
+``` http
+GET /Catalog/GetPartTypeManufacturerByApplicationCategorySubCategory?Token={TOKEN}&make={MAKE}&model={MODEL}&year={YEAR}&category={CATEGORY}&subcategory={SUBCAT}
+```
+
+### Response
+``` json
+[
+    ...
+    {
+        "manufacturer": "Eibach Springs",
+        "category": "Suspension",
+        "subCategory": "Alignment",
+        "partTerminology": "Alignment Cam Bolt Kit",
+        "logoURL": "https://netcomstorage.com/storage/logo/eibachsprings.jpg"
+    },
+    ...
+]
+
