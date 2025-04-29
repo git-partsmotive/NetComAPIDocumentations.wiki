@@ -95,7 +95,7 @@ GET /Catalog/GetCategoriesSubCategoriesByApplication?Token={TOKEN}&make={MAKE}&m
 ```
 
 ## `GET /Catalog/GetPartTypeManufacturerByApplicationCategorySubCategory`
-Retrieves a complete list of all available combinations of part types and manufacturers, based on the ACES─PCDB structure for a given combination of categories and subcategories.
+Retrieves a complete list of all available combinations of part types and manufacturers, based on the ACES─PCDB structure for a set of category and subcategory, always for a given vehicle.
 
 Please note that you, as the integrator, will have to build the treeview as desired. 
 
@@ -106,9 +106,11 @@ PartType > Manufacturer >
 - <span style="color:#569cd6">Integer</span> `Year`: The year of the vehicle
 - <span style="color:#569cd6">String</span> `Make`: The make of the vehicle
 - <span style="color:#569cd6">String</span> `Model`: The model of the vehicle
+- <span style="color:#569cd6">String</span> `Category`: Category
+- <span style="color:#569cd6">String</span> `SubCategory`: Subcategory
 ### Usage
 ``` http
-GET /Catalog/GetPartTypeManufacturerByApplicationCategorySubCategory?Token={TOKEN}&make={MAKE}&model={MODEL}&year={YEAR}&category={CATEGORY}&subcategory={SUBCAT}
+GET /Catalog/GetPartTypeManufacturerByApplicationCategorySubCategory?Token={TOKEN}&make={MAKE}&model={MODEL}&year={YEAR}&category={CATEGORY}&subcategory={SUBCATEGORY}
 ```
 
 ### Response
