@@ -61,3 +61,35 @@ GET /Catalog/GetAllStep2?Make={MAKE}&Model={MODEL}&Year={YEAR}&ShowNA={SHOWNA}&T
     ...
 ]
 ```
+
+## `GET /Catalog/GetCategoriesSubCategoriesByApplication`
+Retrieves a complete list of all available combinations of categories and subcategories, based on the ACES─PCDB structure for a given vehicle or part number.
+
+Please note that you, as the integrator, will have to build the treeview as desired. 
+
+Category > Subcategory >
+
+### Parameter
+- <span style="color:#569cd6">String</span> `Token`: Token assigned to the User to access a Membership
+- <span style="color:#569cd6">Integer</span> `Year`: The year of the vehicle
+- <span style="color:#569cd6">String</span> `Make`: The make of the vehicle
+- <span style="color:#569cd6">String</span> `Model`: The model of the vehicle
+### Usage
+``` http
+GET /Catalog/GetCategoriesSubCategoriesByApplication?Token={TOKEN}&make={MAKE}&model={MODEL}&year={YEAR}
+```
+
+### Response
+``` json
+[
+    ...
+    {
+        "manufacturer": "Eibach Springs",
+        "category": "Suspension",
+        "subCategory": "Alignment",
+        "partTerminology": "Alignment Cam Bolt Kit",
+        "logoURL": "https://netcomstorage.com/storage/logo/eibachsprings.jpg"
+    },
+    ...
+]
+```
