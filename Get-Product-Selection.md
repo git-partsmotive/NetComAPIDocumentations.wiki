@@ -32,36 +32,6 @@ GET /Catalog/GetCategoriesSubCategoriesPartTypesManufacturerByApplication?Token=
 ]
 ```
 
-## `GET /Catalog/GetAllStep2`
-This query is similar to the previous query, but give the integrator more flexibility.
-
-### Parameter
-- <span style="color:#569cd6">String</span> `Token`: Token assigned to the User to access a Membership
-- <span style="color:#569cd6">Integer</span> `Year`: The year of the vehicle
-- <span style="color:#569cd6">String</span> `Make`: The make of the vehicle
-- <span style="color:#569cd6">String</span> `Model`: The model of the vehicle
-- <span style="color:#4ec9ae">Enum</span> [`True` or `False`] `ShowNA`: Display or not the Non-Applicative Part Types.
-### Usage
-``` http
-GET /Catalog/GetAllStep2?Make={MAKE}&Model={MODEL}&Year={YEAR}&ShowNA={SHOWNA}&Token={TOKEN}
-```
-
-### Response
-``` json
-[
-    ...
-    {
-        "manufacturer": "Covercraft",
-        "category": "Accessories",
-        "subCategory": "Appearance Products",
-        "partTerminology": "Car Cover",
-        "logoURL": "https:\/\/netcomstorage.com\/storage\/logo\/covercraft.jpg",
-        "type": "Applicative"
-    },
-    ...
-]
-```
-
 ## `GET /Catalog/GetCategoriesSubCategoriesByApplication`
 Retrieves a complete list of all available combinations of categories and subcategories, based on the ACES─PCDB structure for a given vehicle or part number.
 
@@ -127,3 +97,32 @@ GET /Catalog/GetPartTypeManufacturerByApplicationCategorySubCategory?Token={TOKE
     ...
 ]
 
+## `GET /Catalog/GetAllStep2`
+This query is similar to the previous query, but give the integrator more flexibility.
+
+### Parameter
+- <span style="color:#569cd6">String</span> `Token`: Token assigned to the User to access a Membership
+- <span style="color:#569cd6">Integer</span> `Year`: The year of the vehicle
+- <span style="color:#569cd6">String</span> `Make`: The make of the vehicle
+- <span style="color:#569cd6">String</span> `Model`: The model of the vehicle
+- <span style="color:#4ec9ae">Enum</span> [`True` or `False`] `ShowNA`: Display or not the Non-Applicative Part Types.
+### Usage
+``` http
+GET /Catalog/GetAllStep2?Make={MAKE}&Model={MODEL}&Year={YEAR}&ShowNA={SHOWNA}&Token={TOKEN}
+```
+
+### Response
+``` json
+[
+    ...
+    {
+        "manufacturer": "Covercraft",
+        "category": "Accessories",
+        "subCategory": "Appearance Products",
+        "partTerminology": "Car Cover",
+        "logoURL": "https:\/\/netcomstorage.com\/storage\/logo\/covercraft.jpg",
+        "type": "Applicative"
+    },
+    ...
+]
+```
