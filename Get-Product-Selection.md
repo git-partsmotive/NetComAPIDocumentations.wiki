@@ -33,7 +33,7 @@ GET /Catalog/GetCategoriesSubCategoriesPartTypesManufacturerByApplication?Token=
 ```
 
 ## `GET /Catalog/GetCategoriesSubCategoriesByApplication`
-Retrieves a complete list of all available combinations of categories and subcategories, based on the ACES─PCDB structure for a given vehicle or part number.
+Retrieves a complete list of all available combinations of categories and subcategories, based on the ACES─PCDB structure for a given vehicle.
 
 Please note that you, as the integrator, will have to build the treeview as desired. 
 
@@ -54,11 +54,20 @@ GET /Catalog/GetCategoriesSubCategoriesByApplication?Token={TOKEN}&make={MAKE}&m
 [
     ...
     {
-        "manufacturer": "Eibach Springs",
-        "category": "Suspension",
-        "subCategory": "Alignment",
-        "partTerminology": "Alignment Cam Bolt Kit",
-        "logoURL": "https://netcomstorage.com/storage/logo/eibachsprings.jpg"
+        "category": "Accessories",
+        "subCategory": "Cylinder Block Components"
+    },
+    {
+        "category": "Accessories",
+        "subCategory": "Interior Accessories"
+    },
+    {
+        "category": "Air and Fuel Delivery",
+        "subCategory": "Electrical Connectors"
+    },
+    {
+        "category": "Air and Fuel Delivery",
+        "subCategory": "Filters"
     },
     ...
 ]
@@ -88,11 +97,16 @@ GET /Catalog/GetPartTypeManufacturerByApplicationCategorySubCategory?Token={TOKE
 [
     ...
     {
-        "manufacturer": "Eibach Springs",
-        "category": "Suspension",
-        "subCategory": "Alignment",
-        "partTerminology": "Alignment Cam Bolt Kit",
-        "logoURL": "https://netcomstorage.com/storage/logo/eibachsprings.jpg"
+        "partType": "Brake Bleeder Screw",
+        "manufacturer": "Carlson"
+    },
+    {
+        "partType": "Brake Hydraulic Hose Lock Clip",
+        "manufacturer": "Carlson"
+    },
+    {
+        "partType": "Brake Hydraulic Hose Lock Clip",
+        "manufacturer": "Dorman"
     },
     ...
 ]
