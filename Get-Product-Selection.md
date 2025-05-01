@@ -110,6 +110,7 @@ GET /Catalog/GetPartTypeManufacturerByApplicationCategorySubCategory?Token={TOKE
     },
     ...
 ]
+```
 
 ## `GET /Catalog/GetAllStep2`
 This query is similar to the previous query, but give the integrator more flexibility.
