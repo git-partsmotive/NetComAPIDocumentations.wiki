@@ -1,5 +1,5 @@
 
-##`POST /Catalog/GetPartByInterchangePartNumberAndBrandName`
+## `POST /Catalog/GetPartByInterchangePartNumberAndBrandName`
 Retrieve a specific part and its pricing and fitment details using an interchange part number and brand name.
 This method allows you to retrieve a matching part from the catalog, even if it's known under different branding or part numbers, and provides filtering and enriched part metadata.
 Parameter
