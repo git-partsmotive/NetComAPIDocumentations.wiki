@@ -46,31 +46,31 @@ Retrieve parts, pricing, and filter metadata based on a selection of part type a
 This method is used to return a paginated list of catalog parts for given part type/manufacturer selections. The result includes detailed part data and applicable filters for refining search results.
 Parameters
 
-    <span style="color:#4ec9ae">List</span> of Selection:
+List of Selection:
 
-        <span style="color:#569cd6">String</span> Manufacturer: Name of the manufacturer
+     String Manufacturer: Name of the manufacturer
 
-        <span style="color:#569cd6">String</span> Category: Optional high-level category name
+     String Category: Optional high-level category name
 
-        <span style="color:#569cd6">String</span> SubCategory: Optional subcategory name
+     String SubCategory: Optional subcategory name
 
-        <span style="color:#569cd6">String</span> PartTerminology: Name of the part type
+     String PartTerminology: Name of the part type
 
-        <span style="color:#569cd6">String</span> logoURL: Optional logo URL
+     String logoURL: Optional logo URL
 
-    <span style="color:#569cd6">String</span> Token: Token assigned to the user to access a Membership
+String Token: Token assigned to the user to access a Membership
 
-    <span style="color:#569cd6">Integer</span> PageSize: Number of results per page
+Integer PageSize: Number of results per page
 
-    <span style="color:#569cd6">Integer</span> PageNumber: Page number to retrieve
+Integer PageNumber: Page number to retrieve
 
-    <span style="color:#569cd6">String</span> CustomerID: Optional customer identifier
+String CustomerID: Optional customer identifier
 
-    <span style="color:#569cd6">String</span> ForeignToken: Optional token for external integration
+String ForeignToken: Optional token for external integration
 
-    <span style="color:#4ec9ae">List</span> of PriceRequestParameter: Optional pricing context (e.g., customer level, region)
+List of PriceRequestParameter: Optional pricing context (e.g., customer level, region)
 
-    <span style="color:#569cd6">String</span> LanguageCode: Optional ISO code for language-specific descriptions
+String LanguageCode: Optional ISO code for language-specific descriptions
 
 Sample Request
 ```
