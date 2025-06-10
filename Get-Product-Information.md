@@ -13,7 +13,7 @@ Retrieve the part informations from the ACES, PIES and PADB databases. This meth
 - <span style="color:#569cd6">String</span> `CustomerID`: Unique user id identifier (Used when requesting price from integration)
 ### Usage
 ``` http
-{{BaseUrl}}/Catalog/GetPartInfos?ManufacturerName=Bosch&PartTypeName=Disc Brake Pad Set&PartNumber=BC1001&CustomerID=1&ShopID=1&ForeignToken=&Token={{Token}}
+GET /Catalog/GetPartInfos?ManufacturerName=Bosch&PartTypeName=Disc Brake Pad Set&PartNumber=BC1001&CustomerID=1&ShopID=1&ForeignToken=&Token={{Token}}
 	Accept: application/json
 	Content-Type: application/json
 ```
