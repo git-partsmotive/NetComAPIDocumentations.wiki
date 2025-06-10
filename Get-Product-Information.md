@@ -13,7 +13,7 @@ Retrieve the part informations from the ACES, PIES and PADB databases. This meth
 - <span style="color:#569cd6">String</span> `CustomerID`: Unique user id identifier (Used when requesting price from integration)
 ### Usage
 ``` http
-POST http://172.16.3.6/Catalog/GetMergedPartsPricesAndFilters
+POST http://172.16.3.6/Catalog/GetPartInfos
 	Accept: application/json
 	Content-Type: application/json
 {
