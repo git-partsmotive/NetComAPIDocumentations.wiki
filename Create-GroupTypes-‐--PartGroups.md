@@ -208,10 +208,42 @@ Returns all possible part group types (e.g., Manufacturer, PartType).
 ```
 
 ---
-
 ## `POST /PartGroup/SavePartGroup`
 
-Saves or updates a part group for a given membership.
+Creates or updates a part group and its items.
+
+### Parameter
+- <span style="color:#569cd6">Object</span> `PartGroup`
+  - <span style="color:#569cd6">Int</span> `PartGroupID`
+  - <span style="color:#569cd6">String</span> `PartGroupName`
+  - <span style="color:#569cd6">String</span> `PartGroupTypeName`
+  - <span style="color:#569cd6">String</span> `PartGroupImageUrl`
+  - <span style="color:#569cd6">Int</span> `Priority` (optional)
+  - <span style="color:#569cd6">Int</span> `ParentContainerID` (optional)
+  - <span style="color:#4ec9ae">List</span> of `PartGroupItems` (optional)
+- <span style="color:#569cd6">String</span> `Token`
+
+### Usage
+```json
+POST /PartGroup/SavePartGroup
+{
+  "Token": "{{TOKEN}}",
+  "PartGroup": {
+    "PartGroupID": 0,
+    "PartGroupName": "Engine Filters",
+    "PartGroupTypeName": "PartTypeManufacturer",
+    "PartGroupImageUrl": "https://cdn.example.com/images/filters.png",
+    "Priority": 2,
+    "ParentContainerID": 5,
+    "PartGroupItems": [
+      {
+        "PartTypeId": 10,
+        "ManufacturerId": 20
+      }
+    ]
+  }
+}
+```
 
 ### Response
 ```json
@@ -226,6 +258,22 @@ Saves or updates a part group for a given membership.
 ## `POST /PartGroup/DeletePartGroup`
 
 Deletes a part group by ID.
+
+### Parameter
+- <span style="color:#569cd6">Object</span> `PartGroup`
+  - <span style="color:#569cd6">Int</span> `PartGroupID`
+- <span style="color:#569cd6">String</span> `Token`
+
+### Usage
+```json
+POST /PartGroup/DeletePartGroup
+{
+  "Token": "{{TOKEN}}",
+  "PartGroup": {
+    "PartGroupID": 123
+  }
+}
+```
 
 ### Response
 ```json
