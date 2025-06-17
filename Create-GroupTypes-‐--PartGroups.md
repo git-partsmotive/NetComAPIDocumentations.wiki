@@ -236,9 +236,56 @@ Deletes a part group by ID.
 
 ## `POST /PartGroup/SavePartGroupContainer`
 
-Saves a container and its structure.
+Creates or updates a container and its associated metadata.
+
+### Parameter
+- <span style="color:#569cd6">Object</span> `PartGroupContainer`
+  - <span style="color:#569cd6">Int</span> `ContainerId`
+  - <span style="color:#569cd6">String</span> `ContainerName`
+  - <span style="color:#569cd6">String</span> `ContainerImageUrl`
+  - <span style="color:#569cd6">Int</span> `ParentContainerID` (optional)
+  - <span style="color:#569cd6">DateTime</span> `StartDate` (optional)
+  - <span style="color:#569cd6">DateTime</span> `EndDate` (optional)
+  - <span style="color:#569cd6">String</span> `State`
+  - <span style="color:#569cd6">Int</span> `Priority` (optional)
+  - <span style="color:#4ec9ae">List</span> of `MetaDataDTOs` (optional)
+    - <span style="color:#569cd6">String</span> `MetaDataKey`
+    - <span style="color:#569cd6">String</span> `LanguageCode`
+    - <span style="color:#569cd6">String</span> `MetaData`
+- <span style="color:#569cd6">String</span> `Token`
+
+### Usage
+```json
+POST /PartGroup/SavePartGroupContainer
+{
+  "Token": "{{TOKEN}}",
+  "PartGroupContainer": {
+    "ContainerId": 0,
+    "ContainerName": "Brake System",
+    "ContainerImageUrl": "https://cdn.example.com/images/brake.png",
+    "ParentContainerID": 1,
+    "StartDate": "2025-01-01T00:00:00Z",
+    "EndDate": null,
+    "State": "Active",
+    "Priority": 1,
+    "MetaDataDTOs": [
+      {
+        "MetaDataKey": "title",
+        "LanguageCode": "EN",
+        "MetaData": "Braking System"
+      }
+    ]
+  }
+}
+```
 
 ### Response
+```json
+{
+  "ContainerId": 42,
+  "Status": "Saved"
+}
+```
 ```json
 {
   "ContainerId": 99,
