@@ -11,6 +11,19 @@ Returns all top-level (root) containers associated with the given membership.
 GET /PartGroup/GetParentContainersByMembershipID?Token={{TOKEN}}&LanguageId=EN
 ```
 
+### Response
+```json
+[
+  {
+    "ContainerId": 1,
+    "ContainerName": "Top Level",
+    "ChildsContainers": [],
+    "ChildsPartGroups": []
+  },
+  ...
+]
+```
+
 ---
 
 ## `GET /PartGroup/GetParentContainerByApplicationAndContainerID`
@@ -30,6 +43,16 @@ Returns a container and its child structure based on the selected year, make, mo
 GET /PartGroup/GetParentContainerByApplicationAndContainerID?Token={{TOKEN}}&year=2024&make=Toyota&model=Camry&parentContainerID=10
 ```
 
+### Response
+```json
+{
+  "ContainerId": 10,
+  "ContainerName": "Brakes",
+  "ChildsContainers": [...],
+  "ChildsPartGroups": [...]
+}
+```
+
 ---
 
 ## `GET /PartGroup/GetPartGroupsByContainerIdAndApplication`
@@ -47,6 +70,19 @@ Returns all part groups for a specific container and vehicle context (YMM).
 ### Usage
 ```http
 GET /PartGroup/GetPartGroupsByContainerIdAndApplication?Token={{TOKEN}}&containerID=101&year=2024&make=Ford&model=F-150
+```
+
+### Response
+```json
+[
+  {
+    "PartGroupID": 5,
+    "PartGroupName": "Brake Pads",
+    "PartGroupType": "PartTypeManufacturer",
+    "ChildsItems": [...]
+  },
+  ...
+]
 ```
 
 ---
@@ -78,18 +114,23 @@ Returns a part group container with its child groups and metadata.
 }
 ```
 
+### Response
+```json
+{
+  "ContainerId": 101,
+  "ChildsContainers": [...],
+  "ChildsPartGroups": [...]
+}
+```
+
 ---
 
 ## `POST /PartGroup/GetPartGroupContainerByContainerIDAndScope`
 
 Same as the above but includes a `Scope` parameter to filter the result.
 
-### Parameter
-- <span style="color:#569cd6">Int</span> `ContainerId`
-- <span style="color:#569cd6">Int</span> `Scope`
-- <span style="color:#569cd6">String</span> `ClientId`
-- <span style="color:#569cd6">String</span> `Token`
-- <span style="color:#569cd6">String</span> `LanguageCode`
+### Response
+Same structure as above, filtered by scope.
 
 ---
 
@@ -97,11 +138,17 @@ Same as the above but includes a `Scope` parameter to filter the result.
 
 Returns all part group containers by scope.
 
-### Parameter
-- <span style="color:#569cd6">Int</span> `Scope`
-- <span style="color:#569cd6">String</span> `ClientId`
-- <span style="color:#569cd6">String</span> `Token`
-- <span style="color:#569cd6">String</span> `LanguageCode`
+### Response
+```json
+[
+  {
+    "ContainerId": 1,
+    "ContainerName": "Group A",
+    "ChildsPartGroups": [...]
+  },
+  ...
+]
+```
 
 ---
 
@@ -109,8 +156,17 @@ Returns all part group containers by scope.
 
 Returns all part groups for a given membership.
 
-### Parameter
-- <span style="color:#569cd6">String</span> `Token`
+### Response
+```json
+[
+  {
+    "PartGroupID": 100,
+    "PartGroupName": "Filters",
+    "PartGroupItems": [...]
+  },
+  ...
+]
+```
 
 ---
 
@@ -118,9 +174,14 @@ Returns all part groups for a given membership.
 
 Returns the full details of a specific part group.
 
-### Parameter
-- <span style="color:#569cd6">Int</span> `PartGroupID`
-- <span style="color:#569cd6">String</span> `Token`
+### Response
+```json
+{
+  "PartGroupID": 100,
+  "PartGroupName": "Brake Components",
+  "PartGroupItems": [...]
+}
+```
 
 ---
 
@@ -128,9 +189,8 @@ Returns the full details of a specific part group.
 
 Returns all part groups for a specific type name.
 
-### Parameter
-- <span style="color:#569cd6">String</span> `PartGroupTypeName`
-- <span style="color:#569cd6">String</span> `Token`
+### Response
+Same as `GetAllPartGroup`, filtered by type name.
 
 ---
 
@@ -138,8 +198,14 @@ Returns all part groups for a specific type name.
 
 Returns all possible part group types (e.g., Manufacturer, PartType).
 
-### Parameter
-- <span style="color:#569cd6">String</span> `Token`
+### Response
+```json
+[
+  "Manufacturer",
+  "PartType",
+  "PartTypeManufacturer"
+]
+```
 
 ---
 
@@ -147,9 +213,13 @@ Returns all possible part group types (e.g., Manufacturer, PartType).
 
 Saves or updates a part group for a given membership.
 
-### Parameter
-- <span style="color:#569cd6">Object</span> `PartGroup`
-- <span style="color:#569cd6">String</span> `Token`
+### Response
+```json
+{
+  "PartGroupID": 123,
+  "Status": "Saved"
+}
+```
 
 ---
 
@@ -157,9 +227,10 @@ Saves or updates a part group for a given membership.
 
 Deletes a part group by ID.
 
-### Parameter
-- <span style="color:#569cd6">Object</span> `PartGroup`
-- <span style="color:#569cd6">String</span> `Token`
+### Response
+```json
+"Success"
+```
 
 ---
 
@@ -167,9 +238,13 @@ Deletes a part group by ID.
 
 Saves a container and its structure.
 
-### Parameter
-- <span style="color:#569cd6">Object</span> `PartGroupContainer`
-- <span style="color:#569cd6">String</span> `Token`
+### Response
+```json
+{
+  "ContainerId": 99,
+  "Status": "Saved"
+}
+```
 
 ---
 
@@ -177,9 +252,12 @@ Saves a container and its structure.
 
 Saves localized metadata for a part group container.
 
-### Parameter
-- <span style="color:#569cd6">Object</span> `PartGroupContainerMetaData`
-- <span style="color:#569cd6">String</span> `Token`
+### Response
+```json
+{
+  "Status": "Saved"
+}
+```
 
 ---
 
@@ -187,8 +265,14 @@ Saves localized metadata for a part group container.
 
 Returns valid state values for containers (e.g., Active, Draft).
 
-### Parameter
-- <span style="color:#569cd6">String</span> `Token`
+### Response
+```json
+[
+  "Active",
+  "Inactive",
+  "Draft"
+]
+```
 
 ---
 
@@ -196,6 +280,7 @@ Returns valid state values for containers (e.g., Active, Draft).
 
 Deletes a group container and its contents.
 
-### Parameter
-- <span style="color:#569cd6">Int</span> `ContainerID`
-- <span style="color:#569cd6">String</span> `Token`
+### Response
+```json
+"Success"
+```
