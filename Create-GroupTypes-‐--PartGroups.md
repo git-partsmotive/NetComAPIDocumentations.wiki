@@ -1,13 +1,10 @@
-
 ## `GET /PartGroup/GetParentContainersByMembershipID`
 
-Returns all root-level containers associated with the given membership.
-
-> ⚠️ Containers are used to organize related part groups and can include nested containers and part groups based on type, manufacturer, or both.
+Returns all top-level (root) containers associated with the given membership.
 
 ### Parameter
 - <span style="color:#569cd6">String</span> `Token`
-- <span style="color:#569cd6">String</span> `LanguageId` _(optional, default = "EN")_
+- <span style="color:#569cd6">String</span> `LanguageId` (optional, default = "EN")
 
 ### Usage
 ```http
@@ -18,7 +15,7 @@ GET /PartGroup/GetParentContainersByMembershipID?Token={{TOKEN}}&LanguageId=EN
 
 ## `GET /PartGroup/GetParentContainerByApplicationAndContainerID`
 
-Returns a specific container and its children, filtered by vehicle application and parent container ID.
+Returns a container and its child structure based on the selected year, make, model, and parent container.
 
 ### Parameter
 - <span style="color:#569cd6">String</span> `Token`
@@ -26,7 +23,7 @@ Returns a specific container and its children, filtered by vehicle application a
 - <span style="color:#569cd6">String</span> `make`
 - <span style="color:#569cd6">String</span> `model`
 - <span style="color:#569cd6">Int</span> `parentContainerID`
-- <span style="color:#569cd6">String</span> `LanguageId` _(optional)_
+- <span style="color:#569cd6">String</span> `LanguageId` (optional)
 
 ### Usage
 ```http
@@ -37,7 +34,7 @@ GET /PartGroup/GetParentContainerByApplicationAndContainerID?Token={{TOKEN}}&yea
 
 ## `GET /PartGroup/GetPartGroupsByContainerIdAndApplication`
 
-Returns part groups in a container, filtered by vehicle year, make, and model.
+Returns all part groups for a specific container and vehicle context (YMM).
 
 ### Parameter
 - <span style="color:#569cd6">String</span> `Token`
@@ -45,40 +42,39 @@ Returns part groups in a container, filtered by vehicle year, make, and model.
 - <span style="color:#569cd6">Int</span> `year`
 - <span style="color:#569cd6">String</span> `make`
 - <span style="color:#569cd6">String</span> `model`
-- <span style="color:#569cd6">String</span> `LanguageId` _(optional)_
+- <span style="color:#569cd6">String</span> `LanguageId` (optional)
 
 ### Usage
 ```http
-GET /PartGroup/GetPartGroupsByContainerIdAndApplication?Token={{TOKEN}}&containerID=101&year=2023&make=Honda&model=Civic
+GET /PartGroup/GetPartGroupsByContainerIdAndApplication?Token={{TOKEN}}&containerID=101&year=2024&make=Ford&model=F-150
 ```
 
 ---
 
 ## `POST /PartGroup/GetPartGroupContainerByContainerID`
 
-Retrieves a container, its part groups, metadata, and pricing context.
+Returns a part group container with its child groups and metadata.
 
 ### Parameter
-- <span style="color:#569cd6">String</span> `Token`
 - <span style="color:#569cd6">Int</span> `ContainerId`
 - <span style="color:#569cd6">String</span> `ClientId`
+- <span style="color:#569cd6">String</span> `Token`
 - <span style="color:#569cd6">String</span> `LanguageCode`
-- <span style="color:#4ec9ae">List</span> of `PriceRequestParameter`
+- <span style="color:#4ec9ae">List</span> `PriceRequestParameters`
 
 ### Usage
 ```json
-POST /PartGroup/GetPartGroupContainerByContainerID
 {
-    "Token": "{{TOKEN}}",
-    "ContainerId": 101,
-    "ClientId": "webapp-123",
-    "LanguageCode": "EN",
-    "PriceRequestParameters": [
-        {
-            "CustomerNumber": "123456",
-            "Region": "US"
-        }
-    ]
+  "Token": "{{TOKEN}}",
+  "ContainerId": 101,
+  "ClientId": "webapp-123",
+  "LanguageCode": "EN",
+  "PriceRequestParameters": [
+    {
+      "CustomerNumber": "CUST001",
+      "Region": "US"
+    }
+  ]
 }
 ```
 
@@ -86,63 +82,120 @@ POST /PartGroup/GetPartGroupContainerByContainerID
 
 ## `POST /PartGroup/GetPartGroupContainerByContainerIDAndScope`
 
-Same as above but includes a filter `Scope`.
+Same as the above but includes a `Scope` parameter to filter the result.
 
 ### Parameter
-- <span style="color:#569cd6">String</span> `Token`
 - <span style="color:#569cd6">Int</span> `ContainerId`
-- <span style="color:#569cd6">String</span> `Scope`
+- <span style="color:#569cd6">Int</span> `Scope`
 - <span style="color:#569cd6">String</span> `ClientId`
+- <span style="color:#569cd6">String</span> `Token`
 - <span style="color:#569cd6">String</span> `LanguageCode`
-
-### Usage
-```json
-POST /PartGroup/GetPartGroupContainerByContainerIDAndScope
-{
-    "Token": "{{TOKEN}}",
-    "ContainerId": 101,
-    "Scope": "retail",
-    "ClientId": "webapp-123",
-    "LanguageCode": "EN"
-}
-```
 
 ---
 
 ## `POST /PartGroup/GetPartGroupContainers`
 
-Returns all containers for the given scope.
+Returns all part group containers by scope.
 
 ### Parameter
-- <span style="color:#569cd6">String</span> `Token`
-- <span style="color:#569cd6">String</span> `Scope`
+- <span style="color:#569cd6">Int</span> `Scope`
 - <span style="color:#569cd6">String</span> `ClientId`
+- <span style="color:#569cd6">String</span> `Token`
 - <span style="color:#569cd6">String</span> `LanguageCode`
-
-### Usage
-```json
-POST /PartGroup/GetPartGroupContainers
-{
-    "Token": "{{TOKEN}}",
-    "Scope": "retail",
-    "ClientId": "webapp-123",
-    "LanguageCode": "EN"
-}
-```
 
 ---
 
-## `GET /PartGroup/GetPartGroupContainerByContainerID`
+## `GET /PartGroup/GetAllPartGroup`
 
-Same as the POST version but available as a GET.
+Returns all part groups for a given membership.
 
 ### Parameter
-- <span style="color:#569cd6">Int</span> `ContainerId`
-- <span style="color:#569cd6">String</span> `ClientID`
 - <span style="color:#569cd6">String</span> `Token`
-- <span style="color:#569cd6">String</span> `LanguageCode` _(optional)_
 
-### Usage
-```http
-GET /PartGroup/GetPartGroupContainerByContainerID?ContainerId=42&ClientID=webapp-123&Token={{TOKEN}}&LanguageCode=EN
-```
+---
+
+## `GET /PartGroup/GetPartGroupByPartGroupID`
+
+Returns the full details of a specific part group.
+
+### Parameter
+- <span style="color:#569cd6">Int</span> `PartGroupID`
+- <span style="color:#569cd6">String</span> `Token`
+
+---
+
+## `GET /PartGroup/GetPartGroupByPartGroupTypeName`
+
+Returns all part groups for a specific type name.
+
+### Parameter
+- <span style="color:#569cd6">String</span> `PartGroupTypeName`
+- <span style="color:#569cd6">String</span> `Token`
+
+---
+
+## `GET /PartGroup/GetAllPartTypeGroup`
+
+Returns all possible part group types (e.g., Manufacturer, PartType).
+
+### Parameter
+- <span style="color:#569cd6">String</span> `Token`
+
+---
+
+## `POST /PartGroup/SavePartGroup`
+
+Saves or updates a part group for a given membership.
+
+### Parameter
+- <span style="color:#569cd6">Object</span> `PartGroup`
+- <span style="color:#569cd6">String</span> `Token`
+
+---
+
+## `POST /PartGroup/DeletePartGroup`
+
+Deletes a part group by ID.
+
+### Parameter
+- <span style="color:#569cd6">Object</span> `PartGroup`
+- <span style="color:#569cd6">String</span> `Token`
+
+---
+
+## `POST /PartGroup/SavePartGroupContainer`
+
+Saves a container and its structure.
+
+### Parameter
+- <span style="color:#569cd6">Object</span> `PartGroupContainer`
+- <span style="color:#569cd6">String</span> `Token`
+
+---
+
+## `POST /PartGroup/SavePartGroupContainerMetaData`
+
+Saves localized metadata for a part group container.
+
+### Parameter
+- <span style="color:#569cd6">Object</span> `PartGroupContainerMetaData`
+- <span style="color:#569cd6">String</span> `Token`
+
+---
+
+## `GET /PartGroup/GetPartGroupContainerStates`
+
+Returns valid state values for containers (e.g., Active, Draft).
+
+### Parameter
+- <span style="color:#569cd6">String</span> `Token`
+
+---
+
+## `POST /PartGroup/DeleteGroupContainerByID`
+
+Deletes a group container and its contents.
+
+### Parameter
+- <span style="color:#569cd6">Int</span> `ContainerID`
+- <span style="color:#569cd6">String</span> `Token`
