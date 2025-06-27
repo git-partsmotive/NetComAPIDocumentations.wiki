@@ -1,4 +1,4 @@
-## `GET /PartGroup/GetParentContainersByMembershipID`
+## `GET /settings/GetParentContainersByMembershipID`
 
 Returns all top-level (root) containers associated with the given membership.
 
@@ -8,7 +8,7 @@ Returns all top-level (root) containers associated with the given membership.
 
 ### Usage
 ```http
-GET /PartGroup/GetParentContainersByMembershipID?Token={{TOKEN}}&LanguageId=EN
+GET /settings/GetParentContainersByMembershipID?Token={{TOKEN}}&LanguageId=EN
 ```
 
 ### Response
@@ -26,7 +26,7 @@ GET /PartGroup/GetParentContainersByMembershipID?Token={{TOKEN}}&LanguageId=EN
 
 ---
 
-## `GET /PartGroup/GetParentContainerByApplicationAndContainerID`
+## `GET /settings/GetParentContainerByApplicationAndContainerID`
 
 Returns a container and its child structure based on the selected year, make, model, and parent container.
 
@@ -40,7 +40,7 @@ Returns a container and its child structure based on the selected year, make, mo
 
 ### Usage
 ```http
-GET /PartGroup/GetParentContainerByApplicationAndContainerID?Token={{TOKEN}}&year=2024&make=Toyota&model=Camry&parentContainerID=10
+GET /settings/GetParentContainerByApplicationAndContainerID?Token={{TOKEN}}&year=2024&make=Toyota&model=Camry&parentContainerID=10
 ```
 
 ### Response
@@ -55,7 +55,7 @@ GET /PartGroup/GetParentContainerByApplicationAndContainerID?Token={{TOKEN}}&yea
 
 ---
 
-## `GET /PartGroup/GetPartGroupsByContainerIdAndApplication`
+## `GET /settings/GetPartGroupsByContainerIdAndApplication`
 
 Returns all part groups for a specific container and vehicle context (YMM).
 
@@ -69,7 +69,7 @@ Returns all part groups for a specific container and vehicle context (YMM).
 
 ### Usage
 ```http
-GET /PartGroup/GetPartGroupsByContainerIdAndApplication?Token={{TOKEN}}&containerID=101&year=2024&make=Ford&model=F-150
+GET /settings/GetPartGroupsByContainerIdAndApplication?Token={{TOKEN}}&containerID=101&year=2024&make=Ford&model=F-150
 ```
 
 ### Response
@@ -87,7 +87,7 @@ GET /PartGroup/GetPartGroupsByContainerIdAndApplication?Token={{TOKEN}}&containe
 
 ---
 
-## `POST /PartGroup/GetPartGroupContainerByContainerID`
+## `POST /settings/GetPartGroupContainerByContainerID`
 
 Returns a part group container with its child groups and metadata.
 
@@ -125,7 +125,7 @@ Returns a part group container with its child groups and metadata.
 
 ---
 
-## `POST /PartGroup/GetPartGroupContainerByContainerIDAndScope`
+## `POST /settings/GetPartGroupContainerByContainerIDAndScope`
 
 Same as the above but includes a `Scope` parameter to filter the result.
 
@@ -134,7 +134,7 @@ Same structure as above, filtered by scope.
 
 ---
 
-## `POST /PartGroup/GetPartGroupContainers`
+## `POST /settings/GetPartGroupContainers`
 
 Returns all part group containers by scope.
 
@@ -152,7 +152,7 @@ Returns all part group containers by scope.
 
 ---
 
-## `GET /PartGroup/GetAllPartGroup`
+## `GET /settings/GetAllPartGroup`
 
 Returns all part groups for a given membership.
 
@@ -170,7 +170,7 @@ Returns all part groups for a given membership.
 
 ---
 
-## `GET /PartGroup/GetPartGroupByPartGroupID`
+## `GET /settings/GetPartGroupByPartGroupID`
 
 Returns the full details of a specific part group.
 
@@ -185,7 +185,7 @@ Returns the full details of a specific part group.
 
 ---
 
-## `GET /PartGroup/GetPartGroupByPartGroupTypeName`
+## `GET /settings/GetPartGroupByPartGroupTypeName`
 
 Returns all part groups for a specific type name.
 
@@ -194,7 +194,7 @@ Same as `GetAllPartGroup`, filtered by type name.
 
 ---
 
-## `GET /PartGroup/GetAllPartTypeGroup`
+## `GET /settings/GetAllPartTypeGroup`
 
 Returns all possible part group types (e.g., Manufacturer, PartType).
 
@@ -208,7 +208,7 @@ Returns all possible part group types (e.g., Manufacturer, PartType).
 ```
 
 ---
-## `POST /PartGroup/SavePartGroup`
+## `POST /settings/SavePartGroup`
 
 Creates or updates a part group and its items.
 
@@ -225,7 +225,7 @@ Creates or updates a part group and its items.
 
 ### Usage
 ```json
-POST /PartGroup/SavePartGroup
+POST /settings/SavePartGroup
 {
   "Token": "{{TOKEN}}",
   "PartGroup": {
@@ -255,7 +255,7 @@ POST /PartGroup/SavePartGroup
 
 ---
 
-## `POST /PartGroup/DeletePartGroup`
+## `POST /settings/DeletePartGroup`
 
 Deletes a part group by ID.
 
@@ -266,7 +266,7 @@ Deletes a part group by ID.
 
 ### Usage
 ```json
-POST /PartGroup/DeletePartGroup
+POST /settings/DeletePartGroup
 {
   "Token": "{{TOKEN}}",
   "PartGroup": {
@@ -282,7 +282,7 @@ POST /PartGroup/DeletePartGroup
 
 ---
 
-## `POST /PartGroup/SavePartGroupContainer`
+## `POST /settings/SavePartGroupContainer`
 
 Creates or updates a container and its associated metadata.
 
@@ -304,7 +304,7 @@ Creates or updates a container and its associated metadata.
 
 ### Usage
 ```json
-POST /PartGroup/SavePartGroupContainer
+POST /settings/SavePartGroupContainer
 {
   "Token": "{{TOKEN}}",
   "PartGroupContainer": {
@@ -343,7 +343,7 @@ POST /PartGroup/SavePartGroupContainer
 
 ---
 
-## `POST /PartGroup/SavePartGroupContainerMetaData`
+## `POST /settings/SavePartGroupContainerMetaData`
 
 Saves localized metadata for a part group container.
 
@@ -356,7 +356,7 @@ Saves localized metadata for a part group container.
 
 ---
 
-## `GET /PartGroup/GetPartGroupContainerStates`
+## `GET /settings/GetPartGroupContainerStates`
 
 Returns valid state values for containers (e.g., Active, Draft).
 
@@ -371,7 +371,7 @@ Returns valid state values for containers (e.g., Active, Draft).
 
 ---
 
-## `POST /PartGroup/DeleteGroupContainerByID`
+## `POST /settings/DeleteGroupContainerByID`
 
 Deletes a group container and its contents.
 
