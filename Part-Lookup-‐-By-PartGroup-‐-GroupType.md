@@ -1,4 +1,4 @@
-## `POST /Search/GetPartsByGroupTypeID`
+## `POST /Catalog/GetPartsByGroupTypeID`
 
 Returns a paginated list of parts and pricing for a specific group type.
 
@@ -16,7 +16,7 @@ Returns a paginated list of parts and pricing for a specific group type.
 
 ### Usage
 ```json
-POST /Search/GetPartsByGroupTypeID
+POST /Catalog/GetPartsByGroupTypeID
 {
   "GroupTypeID": 15,
   "Token": "{{TOKEN}}",
@@ -76,7 +76,7 @@ POST /Search/GetPartsByGroupTypeID
 
 ---
 
-## `POST /Search/GetPartsByGroupTypeIDAndVehicle`
+## `POST /Catalog/GetPartsByGroupTypeIDAndVehicle`
 
 Returns a list of parts and pricing for a specific group type and vehicle (year/make/model).
 
@@ -95,7 +95,7 @@ Returns a list of parts and pricing for a specific group type and vehicle (year/
 
 ### Usage
 ```json
-POST /Search/GetPartsByGroupTypeIDAndVehicle
+POST /Catalog/GetPartsByGroupTypeIDAndVehicle
 {
   "GroupTypeID": 15,
   "Token": "{{TOKEN}}",
