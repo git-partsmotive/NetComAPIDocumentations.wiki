@@ -18,6 +18,36 @@ GET /Catalog/GetPartInfos?ManufacturerName=Bosch&PartTypeName=Disc Brake Pad Set
 	Content-Type: application/json
 ```
 
+## `POST /Catalog/GetPartInfos`
+Retrieve the part informations from the ACES, PIES and PADB databases. This method is normally used to build a product page.
+
+### Parameter
+- <span style="color:#569cd6">String</span> `Token`
+- <span style="color:#569cd6">String</span> `ManufacturerName`
+- <span style="color:#569cd6">String</span> `PartTypeName`
+- <span style="color:#569cd6">String</span> `PartNumber`
+- <span style="color:#569cd6">Integer</span> `ShopID`: Bypass ShopID connection token (Used when requesting price from specifics integration)
+- <span style="color:#569cd6">String</span> `ForeignToken`: Bypass integration connection token (Used when requesting price from specifics integration)
+- <span style="color:#569cd6">String</span> `AgentID`: B2B Agent ID (Used when requesting price from specifics integration)
+- <span style="color:#569cd6">String</span> `CustomerID`: Unique user id identifier (Used when requesting price from integration)
+- <span style="color:#569cd6">Enum</span> `LanguageCode`: EN, FR, ES
+### Usage
+``` http
+POST /Catalog/GetPartInfos
+	Accept: application/json
+	Content-Type: application/json
+{
+    "ManufacturerName": "Bosch",
+    "PartTypeName": "Disc Brake Pad Set",
+    "PartNumber": "BC1001",
+    "CustomerID": "1",
+    "ShopID": 1,
+    "ForeignToken": "",
+    "Token": "{{Token}}",
+    "LanguageCode": "EN"
+}
+```
+
 ### Response
 ``` json
 {
