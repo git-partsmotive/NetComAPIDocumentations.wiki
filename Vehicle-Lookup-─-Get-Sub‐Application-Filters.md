@@ -381,3 +381,5 @@ GET /Catalog/GetSubApplicationFiltersByModelMakeYear?Model={MODEL}&Make={MAKE}&Y
     ]
 }
 ```
+## What comes next?
+[Make a search using the search filters](https://github.com/git-partsmotive/NetComAPIDocumentations/wiki/Get-Search-Result#post-cataloggetmergedpartspricesandfiltersforsubapplication)
