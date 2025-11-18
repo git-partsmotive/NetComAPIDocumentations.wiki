@@ -4,7 +4,7 @@ This endpoint analyzes the keyword and identifies relevant manufacturers, part t
 It is used internally by the Smart Search Bar to provide search suggestions and part lookup results.
 
 
-### 🔧 Parameters
+###  Parameters
 |Name |Type |Description |
 |---|---|---|
 |`Keyword`|`String`|The search query (part number, model name, manufacturer name, or free keyword).|
