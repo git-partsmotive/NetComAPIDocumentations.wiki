@@ -13,7 +13,7 @@ It is used internally by the Smart Search Bar to provide search suggestions and 
 |`AgentID`|`String`| B2B Agent ID (used when requesting pricing and stock from specific integrations)|
 |`CustomerID`|`String`| Unique user id identifier (used when requesting pricing and stock from specific integrations)|
 
-### 🔍 Use Case 1 — Search by Part Number
+###  Use Case 1 — Search by Part Number
 
 This example demonstrates how to search for a specific part number.
 When a part number is found, the response includes the matching part details and metadata.
@@ -27,7 +27,7 @@ curl --location 'netcomapi.com/SmartBar/GetSearchContextFromKeyword' \
     "Token": "{{TOKEN}}",
 }'
 ```
-#### ✅ Example Response
+####  Example Response
 ```json
 {
     "manufacturerPartTypesInfos": [],
@@ -161,13 +161,13 @@ curl --location 'netcomapi.com/SmartBar/GetSearchContextFromKeyword' \
 }
 ```
 
-#### 💡 Notes
+####  Notes
 
 - This use case is ideal for direct part lookups (e.g., "PR12085", "12345A", etc.).
 - When an exact match is found, the exactFit flag is set to true.
 - `partResult.partsAndPrices` includes enriched data like manufacturer, type, media URLs, price and inventories.
 
-### 🔍 Use Case 2 — Search by Keywords
+###  Use Case 2 — Search by Keywords
 
 When searching by descriptive terms (e.g., “Civic brake pads”),
 the API attempts to identify manufacturers, vehicle models, and part types related to the terms.
@@ -181,7 +181,7 @@ curl --location 'netcomapi.com/SmartBar/GetSearchContextFromKeyword' \
     "Token": "{{TOKEN}}",
 }'
 ```
-#### ✅ Example Response
+####  Example Response
 ```json
 {
     "manufacturerPartTypesInfos": [
@@ -265,13 +265,13 @@ curl --location 'netcomapi.com/SmartBar/GetSearchContextFromKeyword' \
 }
 ```
 
-#### ⚠️ Important Notes
+####  Important Notes
 > **Semantic Limitation:**\
 > When searching by descriptive text or multiple terms, the API performs a syntactic match rather than a semantic one.\
 > This means the response might include broader or extra manufacturer/part type results than expected.\
 > Future versions of the API may include semantic search enhancements.
 
-### 🧩 Typical Use Cases
+###  Typical Use Cases
 
 |Scenario	|Example	 |Description|
 |---- |-----| --- |
@@ -281,7 +281,7 @@ curl --location 'netcomapi.com/SmartBar/GetSearchContextFromKeyword' \
 |Generic keyword search | `brake fluid` | Returns all part types and brands matching the description. |
 
 
-### 🧠 What’s Next?
+###  What’s Next?
 
 Depending on the type of search, the next steps may vary:
 
