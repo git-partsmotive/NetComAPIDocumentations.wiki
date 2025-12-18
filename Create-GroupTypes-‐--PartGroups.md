@@ -52,7 +52,7 @@ curl --location 'netcomapi.com/Settings/GetPartGroupContainerByContainerIDAndSco
     "ContainerID": 619,
     "CustomerID": "4124RND579",
     "Scope": 1,
-    "Token": "ZTEyNzMwMjAtMmI2Yy00MjMwLWE4MzctZjQ4NmRjMDc0NDlkQ2g0ISEzbmczcg=="
+    "Token": "{TOKEN}"
 }'
 ```
 
