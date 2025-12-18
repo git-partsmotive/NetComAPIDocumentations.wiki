@@ -6,7 +6,7 @@ Returns all top-level (root) containers associated with the given membership.
 |Name |Type |Description |
 |---|---|---|
 |`Token`|`String`|The search query (part number, model name, manufacturer name, or free keyword).|
-|`Scope`|`Integer`|Defines the maximum depth level the API will traverse when searching for child containers. (0 = Root, 1 = Brake, 2 = Friction, etc.) |
+|`Scope`|`Integer`|Defines the maximum depth level the API will traverse when searching for child containers. (0 = Root, 1 = Brake, 2 = Friction, etc.) (Max: 8) (Recommanded: 1) |
 
 ### Usage
 ```shell
