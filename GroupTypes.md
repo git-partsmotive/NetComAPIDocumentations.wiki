@@ -7,6 +7,7 @@ Returns all top-level (root) containers associated with the given membership.
 |---|---|---|
 |`Token`|`String`|The search query (part number, model name, manufacturer name, or free keyword).|
 |`Scope`|`Integer`|Defines the maximum depth level the API will traverse when searching for child containers. (0 = Root, 1 = Brake, 2 = Friction, etc.) (Max: 8, but not recommended) |
+|`LanguageCode`|`String`|(Optional) Filter the metadata by language. Display everything if not specify|
 
 ### Usage
 ```shell
@@ -43,6 +44,7 @@ Returns a part group container with its child groups and metadata.
 |`Token`|`String`|The search query (part number, model name, manufacturer name, or free keyword).|
 |`Scope`|`Integer`|Defines the maximum depth level the API will traverse when searching for child containers. (0 = Root, 1 = Brake, 2 = Friction, etc.) |
 |`ContainerId`|`String`|Container Id to look up.|
+|`LanguageCode`|`String`|(Optional) Filter the metadata by language. Display everything if not specify|
 
 ### Usage
 ```shell
