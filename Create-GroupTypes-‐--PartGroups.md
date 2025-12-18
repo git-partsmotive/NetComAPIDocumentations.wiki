@@ -3,12 +3,19 @@
 Returns all top-level (root) containers associated with the given membership.
 
 ### Parameter
-- <span style="color:#569cd6">String</span> `Token`
-- <span style="color:#569cd6">String</span> `LanguageId` (optional, default = "EN")
+|Name |Type |Description |
+|---|---|---|
+|`Token`|`String`|The search query (part number, model name, manufacturer name, or free keyword).|
+|`Scope`|`Integer`|Defines the maximum depth level the API will traverse when searching for child containers. (0 = Root, 1 = Brake, 2 = Friction, etc.) |
 
 ### Usage
-```http
-GET /settings/GetParentContainersByMembershipID?Token={{TOKEN}}&LanguageId=EN
+```shell
+curl --location 'netcomapi.com/Settings/GetPartGroupContainers' \
+--header 'Content-Type: application/json' \
+--data '{
+    "Scope": 1,
+    "Token": "{{TOKEN}}",
+}'
 ```
 
 ### Response
@@ -26,148 +33,46 @@ GET /settings/GetParentContainersByMembershipID?Token={{TOKEN}}&LanguageId=EN
 
 ---
 
-## `GET /settings/GetParentContainerByApplicationAndContainerID`
-
-Returns a container and its child structure based on the selected year, make, model, and parent container.
-
-### Parameter
-- <span style="color:#569cd6">String</span> `Token`
-- <span style="color:#569cd6">Int</span> `year`
-- <span style="color:#569cd6">String</span> `make`
-- <span style="color:#569cd6">String</span> `model`
-- <span style="color:#569cd6">Int</span> `parentContainerID`
-- <span style="color:#569cd6">String</span> `LanguageId` (optional)
-
-### Usage
-```http
-GET /settings/GetParentContainerByApplicationAndContainerID?Token={{TOKEN}}&year=2024&make=Toyota&model=Camry&parentContainerID=10
-```
-
-### Response
-```json
-{
-  "ContainerId": 10,
-  "ContainerName": "Brakes",
-  "ChildsContainers": [...],
-  "ChildsPartGroups": [...]
-}
-```
-
----
-
-## `GET /settings/GetPartGroupsByContainerIdAndApplication`
-
-Returns all part groups for a specific container and vehicle context (YMM).
-
-### Parameter
-- <span style="color:#569cd6">String</span> `Token`
-- <span style="color:#569cd6">Int</span> `containerID`
-- <span style="color:#569cd6">Int</span> `year`
-- <span style="color:#569cd6">String</span> `make`
-- <span style="color:#569cd6">String</span> `model`
-- <span style="color:#569cd6">String</span> `LanguageId` (optional)
-
-### Usage
-```http
-GET /settings/GetPartGroupsByContainerIdAndApplication?Token={{TOKEN}}&containerID=101&year=2024&make=Ford&model=F-150
-```
-
-### Response
-```json
-[
-  {
-    "PartGroupID": 5,
-    "PartGroupName": "Brake Pads",
-    "PartGroupType": "PartTypeManufacturer",
-    "ChildsItems": [...]
-  },
-  ...
-]
-```
-
----
-
-## `POST /settings/GetPartGroupContainerByContainerID`
+## `POST /settings/GetPartGroupContainerByContainerIDAndScope`
 
 Returns a part group container with its child groups and metadata.
 
 ### Parameter
-- <span style="color:#569cd6">Int</span> `ContainerId`
-- <span style="color:#569cd6">String</span> `ClientId`
-- <span style="color:#569cd6">String</span> `Token`
-- <span style="color:#569cd6">String</span> `LanguageCode`
-- <span style="color:#4ec9ae">List</span> `PriceRequestParameters`
+|Name |Type |Description |
+|---|---|---|
+|`Token`|`String`|The search query (part number, model name, manufacturer name, or free keyword).|
+|`Scope`|`Integer`|Defines the maximum depth level the API will traverse when searching for child containers. (0 = Root, 1 = Brake, 2 = Friction, etc.) |
+|`ContainerId`|`String`|Container Id to look up.|
 
 ### Usage
-```json
-{
-  "Token": "{{TOKEN}}",
-  "ContainerId": 101,
-  "ClientId": "webapp-123",
-  "LanguageCode": "EN",
-  "PriceRequestParameters": [
-    {
-      "CustomerNumber": "CUST001",
-      "Region": "US"
-    }
-  ]
-}
+```shell
+curl --location 'netcomapi.com/Settings/GetPartGroupContainerByContainerIDAndScope' \
+--header 'Content-Type: application/json' \
+--data '{
+    "ContainerID": 619,
+    "CustomerID": "4124RND579",
+    "Scope": 1,
+    "Token": "ZTEyNzMwMjAtMmI2Yy00MjMwLWE4MzctZjQ4NmRjMDc0NDlkQ2g0ISEzbmczcg=="
+}'
 ```
 
 ### Response
 ```json
 {
-  "ContainerId": 101,
-  "ChildsContainers": [...],
-  "ChildsPartGroups": [...]
+    "containerId": 101,
+    "containerName": "brakes",
+    "containerImageUrl": "https:\/\/netcomstorage.com\/Image\/no-image.webp",
+    "parentContainerID": null,
+    "parentContainer": null,
+    "priority": 4,
+    "startDate": null,
+    "endDate": null,
+    "state": "Active",
+    "childsContainers": [...],
+    "childsPartGroups": [...],
+    "metaData": [...]
 }
 ```
-
----
-
-## `POST /settings/GetPartGroupContainerByContainerIDAndScope`
-
-Same as the above but includes a `Scope` parameter to filter the result.
-
-### Response
-Same structure as above, filtered by scope.
-
----
-
-## `POST /settings/GetPartGroupContainers`
-
-Returns all part group containers by scope.
-
-### Response
-```json
-[
-  {
-    "ContainerId": 1,
-    "ContainerName": "Group A",
-    "ChildsPartGroups": [...]
-  },
-  ...
-]
-```
-
----
-
-## `GET /settings/GetAllPartGroup`
-
-Returns all part groups for a given membership.
-
-### Response
-```json
-[
-  {
-    "PartGroupID": 100,
-    "PartGroupName": "Filters",
-    "PartGroupItems": [...]
-  },
-  ...
-]
-```
-
 ---
 
 ## `GET /settings/GetPartGroupByPartGroupID`
@@ -191,21 +96,6 @@ Returns all part groups for a specific type name.
 
 ### Response
 Same as `GetAllPartGroup`, filtered by type name.
-
----
-
-## `GET /settings/GetAllPartTypeGroup`
-
-Returns all possible part group types (e.g., Manufacturer, PartType).
-
-### Response
-```json
-[
-  "Manufacturer",
-  "PartType",
-  "PartTypeManufacturer"
-]
-```
 
 ---
 ## `POST /settings/SavePartGroup`
