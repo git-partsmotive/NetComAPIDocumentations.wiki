@@ -1,4 +1,4 @@
-## `GET /settings/GetParentContainersByMembershipID`
+## `GET /settings/GetPartGroupContainers`
 
 Returns all top-level (root) containers associated with the given membership.
 
